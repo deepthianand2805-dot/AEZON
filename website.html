@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INFINIX 26 | Symposium</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+
+    body{
+      cursor:crosshair;
+      background:linear-gradient(135deg,#020617,#0f172a,#020617);
+      color:#fff;overflow-x:hidden
+    }
+
+    /* NAVBAR */
+    nav{
+      position:fixed;top:0;width:100%;padding:18px 8%;
+      display:flex;justify-content:space-between;align-items:center;
+      background:linear-gradient(90deg,rgba(34,211,238,0.25),rgba(167,139,250,0.25));
+      backdrop-filter:blur(16px);
+      z-index:1000;border-bottom:1px solid rgba(255,255,255,0.15)
+    }
+    nav .logo{
+      display:flex;align-items:center;gap:12px
+    }
+    nav .logo img{
+      width:52px;height:52px;
+      border-radius:14px;
+      background:transparent;
+      padding:0;
+      object-fit:contain;
+      filter:drop-shadow(0 0 12px rgba(167,139,250,0.8));
+    }
+    nav .logo span{
+      font-size:2rem;font-weight:800;
+      background:linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6,#22d3ee);
+      -webkit-background-clip:text;color:transparent
+    }
+    }
+    nav a{color:#fff;text-decoration:none;margin-left:24px;font-weight:500}
+
+    /* HERO */
+    header{
+      min-height:100vh;display:flex;align-items:center;justify-content:center;
+      text-align:center;padding:0 10%;position:relative;overflow:hidden;
+      background:radial-gradient(circle at top,#a78bfa,#020617 60%)
+    }
+    header::before{
+      content:'';position:absolute;inset:0;
+      background:url('https://www.transparenttextures.com/patterns/cubes.png');
+      opacity:0.15;mix-blend-mode:overlay
+    }
+    header h3{letter-spacing:5px;color:#fde68a;margin-bottom:14px}
+    header h1{
+      text-shadow:0 0 40px rgba(167,139,250,0.8);
+      font-size:5.8rem;font-weight:900;letter-spacing:4px;
+      background:linear-gradient(120deg,#22d3ee,#a78bfa,#f472b6,#22d3ee);
+      -webkit-background-clip:text;color:transparent;
+      animation:shine 4s linear infinite, floatTitle 3s ease-in-out infinite
+    }
+    @keyframes floatTitle{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-14px)}
+    }
+    header h3{letter-spacing:5px;color:#fde68a;margin-bottom:14px}
+    header h1{
+      text-shadow:0 0 40px rgba(167,139,250,0.6);
+      font-size:5.4rem;font-weight:900;letter-spacing:3px;
+      background:linear-gradient(120deg,#22d3ee,#a78bfa,#f472b6,#22d3ee);
+      -webkit-background-clip:text;color:transparent;
+      animation:shine 6s linear infinite
+    }
+    @keyframes shine{
+      from{background-position:0%}
+      to{background-position:200%}
+    }
+    }
+    header p{
+      margin:22px 0 38px;line-height:1.8;color:#f8fafc;
+      font-size:1.15rem
+    }margin:22px 0 38px;line-height:1.8;color:#f8fafc}
+
+    .btn{
+      position:relative;overflow:hidden;
+      padding:18px 52px;border-radius:999px;
+      background:linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6);
+      color:#020617;font-weight:800;text-decoration:none;
+      box-shadow:0 0 60px rgba(244,114,182,0.7);
+      transition:0.35s
+    }
+    .btn:hover{
+      box-shadow:0 0 90px rgba(34,211,238,0.9),0 0 140px rgba(244,114,182,0.9);transform:scale(1.12) rotate(-1deg)}
+
+    section{padding:160px 10%;position:relative}
+    section::before{
+      content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);
+      width:140px;height:4px;border-radius:99px;
+      background:linear-gradient(90deg,#22d3ee,#f472b6)
+    }
+    section::after{
+      content:'';position:absolute;bottom:0;left:10%;right:10%;height:1px;
+      background:linear-gradient(90deg,transparent,#22d3ee,#f472b6,transparent)
+    }
+    h2{
+      text-align:center;margin-bottom:70px;font-size:2.8rem;
+      background:linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6);
+      -webkit-background-clip:text;color:transparent
+    }
+
+    .grid{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:36px
+    }
+
+    .card{
+      cursor:pointer;
+      background:linear-gradient(160deg,rgba(2,6,23,0.9),rgba(30,41,59,0.9));
+      border:2px solid transparent;
+      border-image:linear-gradient(120deg,#22d3ee,#a78bfa,#f472b6) 1;
+      padding:50px;border-radius:28px;text-align:center;
+      transition:0.5s;position:relative;overflow:hidden
+    }
+    .card::after{
+      content:'';position:absolute;inset:-40%;
+      background:conic-gradient(from 0deg,#22d3ee,#a78bfa,#f472b6,#22d3ee);
+      opacity:0.15;animation:spin 8s linear infinite
+    }
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .card:hover{
+      transform:translateY(-26px) scale(1.1);
+      box-shadow:0 0 120px rgba(167,139,250,1)
+    }
+    .card::before{
+      content:'';position:absolute;inset:0;
+      background:radial-gradient(circle,rgba(255,255,255,0.18),transparent 70%);
+      opacity:0;transition:0.4s
+    }
+    .card:hover::before{opacity:1}
+    .card:hover{
+      transform:translateY(-22px) scale(1.08) rotateX(6deg);
+      box-shadow:0 0 90px rgba(167,139,250,0.9)
+    }
+      transform:translateY(-18px) scale(1.05);
+      box-shadow:0 0 70px rgba(167,139,250,0.7)
+    }
+
+    iframe{
+      width:100%;height:580px;border:none;border-radius:28px;
+      box-shadow:0 0 60px rgba(34,211,238,0.6)
+    }
+
+    footer{
+      border-top:1px solid rgba(255,255,255,0.15);
+      background:linear-gradient(90deg,#020617,#1e293b,#020617);
+      padding:90px 10%;text-align:center;color:#e5e7eb;
+      position:relative
+    }
+    footer::before{
+      content:'INFINIX 26';position:absolute;top:-40px;left:50%;transform:translateX(-50%);
+      font-size:5rem;font-weight:900;opacity:0.05;letter-spacing:10px
+    }
+
+    @media(max-width:768px){
+      header h1{font-size:3.2rem}
+      nav{flex-direction:column;gap:10px}
+    }
+  
+    /* FLOATING PARTICLES */
+    .particle{
+      position:fixed;width:6px;height:6px;border-radius:50%;
+      background:linear-gradient(90deg,#22d3ee,#f472b6);
+      animation:float 10s linear infinite;opacity:0.6;z-index:0
+    }
+    @keyframes float{
+      from{transform:translateY(100vh) scale(0)}
+      to{transform:translateY(-10vh) scale(1)}
+    }
+  
+    /* CURSOR TRAIL */
+    .trail{position:fixed;width:12px;height:12px;border-radius:50%;pointer-events:none;
+      background:radial-gradient(circle,#22d3ee,#f472b6);opacity:.7;z-index:9999}
+
+    
+  
+    /* INTERACTIVE DATE */
+    .event-date{
+      display:inline-block;margin-top:10px;padding:12px 28px;
+      border-radius:999px;font-weight:700;cursor:pointer;
+      background:linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6);
+      color:#020617;box-shadow:0 0 35px rgba(244,114,182,.7);
+      animation:pulse 2.5s infinite;transition:.3s
+    }
+    .event-date:hover{transform:scale(1.15) rotate(-2deg);box-shadow:0 0 70px rgba(34,211,238,.9)}
+    @keyframes pulse{
+      0%,100%{box-shadow:0 0 25px rgba(167,139,250,.6)}
+      50%{box-shadow:0 0 70px rgba(244,114,182,.9)}
+    }
+    .date-tip{
+      position:fixed;bottom:40px;right:40px;
+      background:linear-gradient(135deg,#020617,#1e293b);
+      border:2px solid #a78bfa;color:#fff;
+      padding:18px 26px;border-radius:18px;
+      box-shadow:0 0 50px rgba(167,139,250,.8);
+      display:none;z-index:2000
+    }
+  
+    /* FLOATING COUNTDOWN */
+    #floating-countdown{
+      position:fixed;bottom:30px;left:50%;transform:translateX(-50%);
+      display:flex;gap:14px;z-index:1500;
+      background:rgba(2,6,23,0.55);backdrop-filter:blur(18px);
+      padding:14px 22px;border-radius:999px;
+      border:2px solid rgba(167,139,250,0.5);
+      box-shadow:0 0 60px rgba(167,139,250,0.8);
+      animation:floaty 4s ease-in-out infinite
+    }
+    .fc-box{
+      text-align:center;min-width:60px
+    }
+    .fc-box span{
+      font-size:1.6rem;font-weight:800;
+      background:linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6);
+      -webkit-background-clip:text;color:transparent
+    }
+    .fc-box small{display:block;font-size:.7rem;color:#e5e7eb}
+    @keyframes floaty{
+      0%,100%{transform:translate(-50%,0)}
+      50%{transform:translate(-50%,-12px)}
+    }
+  </style>
+</head>
+<body>
+
+<!-- Include Font Awesome in your <head> -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<nav>
+  <div class="logo">
+    <img src="C:\Users\acer\Downloads\image_a4b5799b (1).png" alt="AEXON Logo" loading="eager">
+    <span>AEXON'26</span>
+  </div>
+  
+  <div class="nav-links">
+  <a href="#events" title="Events"><i class="fa-solid fa-calendar-days"></i></a>
+  <a href="#register" title="Register"><i class="fa-solid fa-pen-to-square"></i></a>
+  <a href="#venue" title="Location"><i class="fa-solid fa-location-dot"></i></a>
+</div>
+</nav>
+
+
+<header>
+  <video autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.25;z-index:-1">
+    <source src="https://cdn.coverr.co/videos/coverr-typing-on-a-laptop-9713/1080p.mp4" type="video/mp4">
+  </video>
+  
+  <div style="text-align:center; position:relative; z-index:1;">
+    <!-- College Logo -->
+    <img src="https://3.imimg.com/data3/GA/WA/MY-4604642/apollo-engineering-college-logo.jpg" 
+         style="width:150px; height:auto; margin-bottom:15px;">
+    
+    <!-- College Name -->
+    <h3>
+      <span style="font-size:0.9rem;letter-spacing:2px;color:#ffff00">
+        APOLLO ENGINEERING COLLEGE, POONAMALEE &amp; SRIPERUMBHADHUR
+      </span>
+    </h3>
+    
+    <!-- Event Title -->
+    <h1>AEXON 26</h1>
+    
+    <!-- Department & Date -->
+    <p>
+      Department of CSE (AI&DS, CSBS, CYSEC)<br>
+      <span class="event-date" id="eventDate">📅 20th February 2026</span>
+    </p>
+  </div>
+</header>
+
+  </div>
+</header>
+<section id="team">
+  <h2>Organizing Committee</h2>
+  
+  <div class="wave-list">
+    <div class="wave-item">
+      <div class="circle">👨‍💼</div>
+      <div class="content">
+        <h3>Chairman</h3>
+        <p>Dr. Subramani.P</p>
+      </div>
+    </div>
+
+    <div class="wave-item">
+      <div class="circle">🎓</div>
+      <div class="content">
+        <h3>Vice Chairman</h3>
+        <p>S.Priyadharshini</p>
+      </div>
+    </div>
+
+    <div class="wave-item">
+      <div class="circle">🎓</div>
+      <div class="content">
+        <h3>Principal</h3>
+        <p>Dr. Manoharan</p>
+      </div>
+    </div>
+
+    <div class="wave-item">
+      <div class="circle">📚</div>
+      <div class="content">
+        <h3>Heads of Departments</h3>
+        <p>Mrs R.Sudha<br>Mrs N.Krishnaveni</p>
+      </div>
+    </div>
+
+    <div class="wave-item">
+      <div class="circle">👩‍🏫</div>
+      <div class="content">
+        <h3>Staff Coordinators</h3>
+        <p>Mrs A.Shabeena<br>Ms S.Janani</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  #team {
+    margin-top: 60px;
+    text-align: center;
+  }
+  #team h2 {
+    color: #4f46e5;
+    margin-bottom: 50px;
+    font-size: 2rem;
+    position: relative;
+  }
+
+  .wave-list {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    padding-left: 20px;
+  }
+
+  /* Vertical line */
+  .wave-list::before {
+    content: "";
+    position: absolute;
+    left: 30px;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(to bottom, #4f46e5, #c7d2fe);
+    border-radius: 2px;
+  }
+
+  .wave-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 40px;
+    position: relative;
+  }
+
+  .wave-item .circle {
+    width: 50px;
+    height: 50px;
+    background: #4f46e5;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: bold;
+    margin-right: 20px;
+    box-shadow: 0 4px 10px rgba(79,70,229,0.3);
+  }
+
+  .wave-item .content {
+    background: #f9fafb;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    text-align: left;
+    flex: 1;
+  }
+
+  .wave-item h3 {
+    margin: 0 0 8px;
+    color: #1f2937;
+    font-size: 1.1rem;
+  }
+
+  .wave-item p {
+    margin: 0;
+    color: #374151;
+    line-height: 1.6;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .wave-list::before {
+      left: 15px;
+    }
+    .wave-item {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .wave-item .circle {
+      margin-bottom: 10px;
+    }
+    .wave-item .content {
+      text-align: center;
+      width: 100%;
+    }
+  }
+</style>
+
+
+<!-- FLOATING COUNTDOWN -->
+<div id="floating-countdown">
+  <div class="fc-box"><span id="days">00</span><small>D</small></div>
+  <div class="fc-box"><span id="hours">00</span><small>H</small></div>
+  <div class="fc-box"><span id="minutes">00</span><small>M</small></div>
+  <div class="fc-box"><span id="seconds">00</span><small>S</small></div>
+</div>
+
+<section id="events">
+  <p style="text-align:center;margin-top:-40px;color:#c7d2fe">Show your skills • Compete • Win exciting prizes</p>
+  <h2>Technical Events</h2>
+  <div class="grid">
+    <div class="card"><h3>Paper Presentation</h3><p>Showcase innovative ideas, research concepts, and futuristic solutions before expert reviewers.</p></div>
+    <div class="card"><h3>Blind Coding</h3><p>Test your logic and problem‑solving skills by coding without seeing the output.</p></div>
+    <div class="card"><h3>Debugging</h3><p>Identify and fix logical and syntax errors under time pressure.</p></div>
+<div class="card"><h3>Reverse Coding</h3><p>Analyzing and deconstructing a product, software, or system to understand its design.</p></div>
+<div class="card"><h3> Poster Designing</h3><p>Creating visually compelling graphics to convey messages effectively.</p></div>
+<div class="card"><h3> Idea Pitch</h3><p> Challenges you to turn bold ideas into impactful solutions within a short, persuasive presentation.</p></div>
+
+  </div>
+</section>
+
+<section>
+  <h2>Non-Technical Events</h2>
+  <div class="grid">
+    <div class="card"><h3>Connection</h3><p>Connect clues, images, and ideas to crack the hidden technical link.</p></div>
+    <div class="card"><h3>Picture Memory</h3><p>Players memorize and match images to train memory and concentration.</p></div>
+<div class="card"><h3>Communication Game</h3><p>Communicate with a partner who is wearing headphones and fine the phrase.</p></div>
+<div class="card"><h3>Photography Contest</h3><p> Participants submit images based on specific themes or criteria, judged on creativity, impact, composition, and technical excellence.</p></div>
+<div class="card"><h3>Enigma Engine</h3><p>Challenges you to unlock hidden clues and crack complex enigmas using logic, problem-solving skills, and analytical thinking.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Fun Games</h2>
+  <div class="grid">
+    <div class="card"><h3>Play station</h3><p>Bring the gamer in you</p></div>
+    <div class="card"><h3>Beer Pong</h3><p>Players throw a ping pong ball across a table with the intent of landing the ball in a cup.</p></div>
+<div class="card"><h3>Box Cricket</h3><p> Fast-paced version of cricket played in a confined indoor or outdoor space, commonly called a “box” .</p></div>
+<div class="card"><h3>Paper Cup</h3><p> Participants submit images based on specific themes or criteria, judged on creativity, impact, composition, and technical excellence.</p></div>
+  </div>
+</section>
+
+
+<section id="coordinators">
+  <p style="text-align:center;margin-top:-40px;color:#c7d2fe">Meet the team behind INFINIX 26</p>
+  <h2>Coordinators</h2>
+  <div class="grid">
+    <div class="card">
+      <strong>Overall Coordinators</strong><br>
+      Arrtish.S [CSE]<br>
+      Hemavathi.J [CSE] <br> 
+      Jenifer [AIDS] <br>
+     Rahul [Cyber] <br>
+      Gokulnath [CSBS]
+
+  </div>
+</section>
+
+<section id="register">
+  <p style="text-align:center;margin-top:-40px;color:#c7d2fe">
+    Fill the form below to confirm your participation
+  </p>
+  
+  <h2>Register Here</h2>
+  <div style="text-align:center; margin-top:20px;">
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfzBTMwzlISz-7NLn38iNlLuGPefu-wT4q8Ad4LBQ0r3B8L8Q/viewform?usp=header" 
+       target="_blank" 
+       class="register-btn">
+       Register
+    </a>
+  </div>
+</section>
+
+<style>
+  .register-btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: #4f46e5;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+  }
+
+  .register-btn:hover {
+    background-color: #3730a3; /* darker shade on hover */
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 600px) {
+    .register-btn {
+      width: 80%;
+      font-size: 18px;
+      padding: 14px;
+    }
+  }
+</style>
+
+
+<section id="venue">
+  <h2>Venue</h2>
+  <p style="text-align:center;margin-top:-30px;color:#c7d2fe">Apollo Engineering College Campus</p>
+  <div class="grid" style="margin-top:50px">
+    <div class="card">
+      <h3>📍 Location</h3>
+      <p>Apollo Engineering College,<br>Poonamallee – Sriperumbudur Main Road,<br>Tamil Nadu</p>
+    </div>
+    <div class="card">
+      <h3>🕘 Reporting Time</h3>
+      <p>20th February 2026<br>09:00 AM</p>
+    </div>
+  </div>
+  <div style="margin-top:60px; text-align:center;">
+    <a href="https://www.google.com/maps?q=Apollo+Engineering+College+Poonamallee" 
+       target="_blank" 
+       style="display:inline-block; padding:12px 24px; background-color:#4f46e5; color:#fff; text-decoration:none; border-radius:6px; font-weight:bold;">
+       View on Google Maps
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 AEXON | Apollo Engineering College</p>
+</footer>
+
+<!-- PARTICLES -->
+<script>
+for(let i=0;i<40;i++){
+  let p=document.createElement('div');
+  p.className='particle';
+  p.style.left=Math.random()*100+'vw';
+  p.style.animationDuration=(5+Math.random()*10)+'s';
+  document.body.appendChild(p);
+}
+
+// COUNTDOWN SCRIPT
+const eventDate=new Date('Feb 20, 2026 09:00:00').getTime();
+setInterval(()=>{
+  const now=new Date().getTime();
+  const diff=eventDate-now;
+  if(diff<0)return;
+  document.getElementById('days').innerText=Math.floor(diff/(1000*60*60*24));
+  document.getElementById('hours').innerText=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  document.getElementById('minutes').innerText=Math.floor((diff%(1000*60*60))/(1000*60));
+  document.getElementById('seconds').innerText=Math.floor((diff%(1000*60))/1000);
+},1000);
+
+// SCROLL REVEAL ANIMATION
+const cards=document.querySelectorAll('.card');
+const reveal=()=>{
+  cards.forEach(c=>{
+    const top=c.getBoundingClientRect().top;
+    if(top<window.innerHeight-80){c.style.opacity=1;c.style.transform='translateY(0)'}
+  })
+}
+cards.forEach(c=>{c.style.opacity=0;c.style.transform='translateY(60px)'});
+window.addEventListener('scroll',reveal);reveal();
+
+// CURSOR TRAIL EFFECT
+window.addEventListener('mousemove',e=>{
+  const t=document.createElement('div');t.className='trail';
+  t.style.left=e.clientX+'px';t.style.top=e.clientY+'px';
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),300);
+});
+
+
+
+// DATE INTERACTION
+const date=document.getElementById('eventDate');
+const tip=document.createElement('div');
+tip.className='date-tip';
+tip.innerHTML='🗓 <strong>AEXON 26</strong><br>20 February 2026<br>📍 Apollo Engineering College';
+document.body.appendChild(tip);
+
+date.addEventListener('click',()=>{
+  tip.style.display='block';
+  setTimeout(()=>tip.style.display='none',4000);
+});
+</script>
+
+</body>
+</html>
